@@ -1,0 +1,32 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run MCP Server",
+      "type": "shell",
+      "command": "jac run mcp_server.jac",
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "showReuseMessage": false }
+    },
+    {
+      "label": "Serve Main App",
+      "type": "shell",
+      "command": "jac serve server.jac",
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "showReuseMessage": false }
+    },
+    {
+      "label": "Launch Streamlit UI",
+      "type": "shell",
+      "command": "jac streamlit client.jac",
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "showReuseMessage": false }
+    },
+    {
+      "label": "Start All (compound)",
+      "dependsOn": ["Run MCP Server", "Serve Main App", "Launch Streamlit UI"],
+      "dependsOrder": "parallel",
+      "runOptions": { "runOn": "folderOpen" }
+    }
+  ]
+}
